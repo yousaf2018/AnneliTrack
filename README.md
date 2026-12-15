@@ -463,7 +463,15 @@ pytest -v
 - **Video codec issues on Linux/headless systems**: If `mp4v` fails to open in a specific environment, switch codec or output format as needed.
 
 ---
+## Acknowledgements
 
+This application was developed in the **[Laboratory of Professor Chung-Der Hsiao](https://cdhsiao.weebly.com/pi-cv.html)** in collaboration with **Chung Yuan Christian University, Taiwan 🇹🇼**. Special credit and sincere gratitude are extended to **Professor Hsiao**, who shared his extensive research experience in biology and multiple domains, providing invaluable guidance and supervision throughout the development of this application.
+
+<p align="center">
+  <a href="https://www.cycu.edu.tw/">
+    <img src="https://raw.githubusercontent.com/yousaf2018/EthoGrid/main/images/cycu.jpg" alt="Chung Yuan Christian University Logo" width="250">
+  </a>
+</p>
 ## Contributing & License
 
 Contributions, issues, and feature requests are welcome via GitHub Issues and Pull Requests. Released under the MIT License (see `LICENSE`).
