@@ -1,4 +1,16 @@
+<div align="center">
+
+<img src="assets/logo-rounded.png" alt="AnneliTrack logo" width="360">
+
 # AnneliTrack
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](#installation)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)](#installation)
+[![GUI](https://img.shields.io/badge/GUI-PyQt6-41CD52?logo=qt&logoColor=white)](#how-to-use-annelitrack)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Download ZIP](https://img.shields.io/badge/Download-ZIP%20(bat%20installer)-059669)](https://github.com/yousaf2018/AnneliTrack/archive/refs/heads/main.zip)
+
+</div>
 
 **AnneliTrack** is a modular Python toolkit for tracking, quantifying locomotion and behavior, visualizing trajectories/heatmaps, and exporting structured data for **earthworms** (terrestrial/soil oligochaetes, e.g., *Lumbricus terrestris*, *Eisenia fetida*) and ***Nereis*** (marine/intertidal polychaetes).
 
@@ -6,8 +18,58 @@ It is built for the way annelid assays are actually run — static cameras, mult
 
 ---
 
+## Download & Run in 60 Seconds (Windows .bat)
+
+No programming experience needed — the `.bat` files do everything:
+
+| Option | How |
+| :--- | :--- |
+| **⬇️ Easiest: Download ZIP (no Git needed)** | Click **[Download ZIP](https://github.com/yousaf2018/AnneliTrack/archive/refs/heads/main.zip)** — or on GitHub press the green **`< > Code`** button → **Download ZIP** |
+| **Git clone** | `git clone https://github.com/yousaf2018/AnneliTrack.git` then `cd AnneliTrack` |
+| **GitHub Desktop / `gh` CLI** | Open the repo in GitHub Desktop, or run `gh repo clone yousaf2018/AnneliTrack` |
+
+**Windows step-by-step (double-click only):**
+
+1. Download the ZIP (link above) and **Extract All** it (right-click → *Extract All…*) to a normal folder, e.g. `C:\Users\YourName\AnneliTrack` — do **not** run the `.bat` files from inside the ZIP itself, and keep all files in the folder together.
+2. Make sure **Python 3.10 or newer** is installed ([python.org](https://www.python.org/downloads/); tick **“Add python.exe to PATH”** during Python setup). The installer looks for it automatically.
+3. Double-click **`install.bat`**. A black window opens, finds Python, creates an isolated `.venv` environment inside the folder, downloads/installs everything (needs internet; first run takes a few minutes), verifies the install, and waits for a keypress — safe to re-run any time. *If Windows SmartScreen warns about a downloaded file, click **More info → Run anyway**.*
+4. Double-click **`run.bat`** — the AnneliTrack GUI (PyQt6 studio) opens. That is it.
+
+From a terminal the same thing is:
+
+```bat
+cd AnneliTrack
+install.bat
+run.bat
+```
+
+> **Linux/macOS:** after downloading/cloning, run `./install.sh` then `./run.sh` (double-click `run.command` on macOS). See [Installation](#installation) below for all options and troubleshooting.
+
+---
+
+## Video Demos: Click a Thumbnail to Watch
+
+<div align="center">
+<table>
+<tr>
+<td align="center" width="50%">
+<a href="https://youtu.be/Sg0rZm6QWws"><img src="assets/videos/demo-annelitrack-app.png" width="480" alt="▶ Watch: Demo AnneliTrack APP"></a>
+<br><b>▶ <a href="https://youtu.be/Sg0rZm6QWws">Demo AnneliTrack APP</a></b>
+</td>
+<td align="center" width="50%">
+<a href="https://youtu.be/Y15gGBGveCQ"><img src="assets/videos/earthworm-tracking-annelitrack.png" width="480" alt="▶ Watch: Earthworm Tracking by AnneliTracker APP"></a>
+<br><b>▶ <a href="https://youtu.be/Y15gGBGveCQ">Earthworm Tracking by AnneliTracker APP</a></b>
+</td>
+</tr>
+</table>
+</div>
+
+---
+
 ## Table of Contents
 
+- [Download & Run in 60 Seconds (Windows .bat)](#download--run-in-60-seconds-windows-bat)
+- [Video Demos: Click a Thumbnail to Watch](#video-demos-click-a-thumbnail-to-watch)
 - [Overview](#overview)
 - [Project Structure](#project-structure)
 - [Installation](#installation)
@@ -55,6 +117,10 @@ AnneliTrack/
 ├── run.sh                # Linux/macOS launcher (GUI by default)
 ├── run.bat               # Windows launcher (GUI by default)
 ├── run.command           # macOS launcher (double-clickable)
+├── Logo.png              # Original app logo (GUI splash/icon source)
+├── assets/               # README media (rounded logo + video thumbnails)
+│   ├── logo-rounded.png
+│   └── videos/
 ├── config/
 │   └── experiment.yaml
 ├── annelitrack/
@@ -108,7 +174,7 @@ AnneliTrack/
 
 ### Option A — Easy install (recommended)
 
-Clone or download/unzip this repository, then run **one** installer for your OS:
+Clone or download/unzip this repository ([Download ZIP](https://github.com/yousaf2018/AnneliTrack/archive/refs/heads/main.zip) — see [Download & Run in 60 Seconds](#download--run-in-60-seconds-windows-bat)), then run **one** installer for your OS:
 
 | OS | Install | Then launch the GUI |
 | :--- | :--- | :--- |
@@ -131,7 +197,7 @@ When it finishes it prints the launch commands for your OS.
 
 1. **Clone or extract the repository**:
    ```bash
-   git clone https://github.com/<your-org>/AnneliTrack.git
+   git clone https://github.com/yousaf2018/AnneliTrack.git
    cd AnneliTrack
    ```
 
