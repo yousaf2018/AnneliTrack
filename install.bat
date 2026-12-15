@@ -27,7 +27,7 @@ time /t
 echo.
 echo NOTE: The pip errors below ("certificate ... current system clock")
 echo       almost always mean your PC's date/time is wrong. Fix it first:
-echo         - Settings -> Time & language -> Date & time -> "Sync now", or
+echo         - Settings -> Time ^& language -> Date ^& time -> "Sync now", or
 echo         - Run Command Prompt as Administrator and type:  w32tm /resync
 echo       Then re-run install.bat.
 echo.
