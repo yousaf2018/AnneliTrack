@@ -1,0 +1,134 @@
+project:
+  name: "anneli_experiment"
+  output_dir: "outputs/run_01"
+
+input:
+  video_path: "data/raw_videos/sample_worm.mp4"
+  fps: 20.0
+  pixels_per_mm: 2.5
+  chunk_seconds: 0
+  max_frames: 0
+  arenas: []                # legacy path only: optional [x1, y1, x2, y2] crops
+
+# --- Legacy centroid pipeline (used when no `wells:` are defined) ----------
+detection:
+  method: "background_subtractor"
+  confidence_threshold: 0.40
+  min_area_px: 60
+  max_area_px: 30000
+  blur_kernel: 5
+  history: 200
+  var_threshold: 16.0
+
+tracking:
+  max_distance_px: 65.0
+  max_missing_frames: 10
+
+# --- Well engine (used when `wells:` below are defined) ---------------------
+# Static background model (idtracker.ai-style), multi-method thresholding,
+# spine extraction (Zhang-Suen + geodesic path) and per-tank Kalman tracking.
+# In the GUI these are the Segmentation / Spine & Kalman / Tank ROIs tabs;
+# presets exported from the GUI can be loaded verbatim.
+background:
+  enabled: true
+  method: "median"          # median | mean | max | min | custom_image
+  sample_count: 50
+  custom_path: ""
+
+segmentation:
+  method: "abs_diff"        # abs_diff | signed_diff | dual_range | adaptive_gaussian | otsu
+  threshold: 18
+  contrast_mode: "auto"     # auto | dark | bright
+  signed_polarity: "dark"   # dark | bright
+  intensity_min: 0
+  intensity_max: 120
+  adaptive_block_size: 31
+  adaptive_c: 5
+  otsu_bias: 0
+  erode_px: 0
+  dilate_px: 1
+  morph_iters: 1
+  watershed_split: true
+  min_area_px: 25
+  max_area_px: 25000
+  expected_worms_per_tank: 1
+
+spine:
+  n_points: 21
+  spur_prune_px: 6.0
+  kalman_gain: 0.65
+
+engine:
+  proc_w: 480               # processing width; 0 = auto (cap at 480)
+  proc_h: 0                 # 0 = keep video aspect ratio
+
+# Endpoint extraction from tracking data (annelitrack/endpoints/).
+# modules: [] = all registered modules. Writes endpoints.csv + Excel sheet.
+endpoints:
+  enabled: true
+  modules: []
+  immobility_speed_mm_s: 0.05
+  activity_bin_s: 10.0
+  wall_normalized_distance: 0.80
+
+# Annotated-video overlay (final output). Tank ROI outlines are OFF by
+# default (clean output); toggle elements and recolor them (BGR triples)
+# here or in the GUI Spine & Kalman tab. Label template placeholders:
+# {tank} {animal} {track} {frame} {frame_total}.
+overlay:
+  show_wells: false
+  show_spine: true
+  show_centroid: true
+  show_head_tail: true
+  show_trajectory: true
+  show_mask: false
+  show_naive_centroid: false
+  show_labels: true
+  label_template: "Tank {tank} - Animal {animal}"
+  show_frame_hud: false
+  spine_color: [212, 182, 6]
+  spine_coiled_color: [94, 63, 244]
+  centroid_color: [36, 191, 251]
+  head_color: [129, 185, 16]
+  tail_color: [220, 120, 40]
+  trajectory_color: [0, 0, 0]   # [0,0,0] = per-tank palette cycle
+  well_color: [11, 158, 245]
+  mask_color: [129, 185, 16]
+  naive_color: [94, 63, 244]
+  label_color: [255, 255, 255]
+  label_bg_color: [15, 23, 42]
+  hud_color: [248, 250, 252]
+  spine_thickness: 2
+  trajectory_thickness: 2
+  well_thickness: 2
+  naive_thickness: 1
+  centroid_radius: 4
+  endpoint_radius: 4
+  label_font_scale: 0.5
+  label_thickness: 2
+  mask_alpha: 0.38
+
+# Tank ROIs in processing coordinates (cx, cy, r are px in a proc_w x proc_h
+# frame; rect ROIs also use ry = half-height). Uncomment + edit, or draw them
+# in the GUI and Save Config. Defining wells switches the pipeline to the
+# well engine above.
+# wells:
+#   - well_id: 1
+#     cx: 240
+#     cy: 180
+#     r: 150
+#     shape: circle
+#     expected_animals: 1   # max animals considered in THIS tank (per-ROI, editable in GUI)
+#   - well_id: 2
+#     cx: 240
+#     cy: 180
+#     r: 180
+#     shape: rect
+#     ry: 120
+
+export:
+  excel: true
+  csv: true
+  json_summary: true
+  annotated_video: true
+  heatmaps: true

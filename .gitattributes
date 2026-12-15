@@ -1,0 +1,5 @@
+# Keep Windows batch files CRLF (cmd.exe label/goto handling) and shell
+# scripts LF, regardless of the platform Git is used on.
+*.bat text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf

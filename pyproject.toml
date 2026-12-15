@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "annelitrack"
+version = "0.1.0"
+description = "Tracking, locomotion analysis, visualization, and tabular export toolkit for earthworms and Nereis."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "opencv-python>=4.8.0",
+    "matplotlib>=3.7.0",
+    "openpyxl>=3.1.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+]
+gui = [
+    "PyQt6>=6.6",
+]
+
+[project.scripts]
+annelitrack = "annelitrack.cli:main"
+annelitrack-gui = "annelitrack.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["annelitrack*"]
